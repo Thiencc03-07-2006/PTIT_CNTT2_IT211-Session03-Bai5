@@ -1,0 +1,243 @@
+{
+  "info": {
+    "_postman_id": "6956ee12-6c3a-447c-bf04-bceb25f11504",
+    "name": "LibraryAPI",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54827077"
+  },
+  "item": [
+    {
+      "name": "Get all books",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "/books",
+          "path": ["books"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "code": 200,
+          "status": "OK",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": 1,\n    \"title\": \"Java Core\",\n    \"author\": \"Nguyen Van A\",\n    \"year\": 2023,\n    \"available\": true\n  },\n  {\n    \"id\": 2,\n    \"title\": \"Spring Boot\",\n    \"author\": \"Tran Thi B\",\n    \"year\": 2024,\n    \"available\": false\n  }\n]"
+        },
+        {
+          "name": "500 Internal Server Error",
+          "code": 500,
+          "status": "Internal Server Error",
+          "body": "{ \"error\": \"Server error while fetching books\" }"
+        },
+        {
+          "name": "503 Service Unavailable",
+          "code": 503,
+          "status": "Service Unavailable",
+          "body": "{ \"error\": \"Database temporarily unavailable\" }"
+        }
+      ]
+    },
+
+    {
+      "name": "Get book by id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "/books/1",
+          "path": ["books", "1"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "code": 200,
+          "status": "OK",
+          "body": "{\n  \"id\": 1,\n  \"title\": \"Java Core\",\n  \"author\": \"Nguyen Van A\",\n  \"year\": 2023,\n  \"available\": true\n}"
+        },
+        {
+          "name": "404 Not Found",
+          "code": 404,
+          "status": "Not Found",
+          "body": "{ \"error\": \"Book not found\" }"
+        },
+        {
+          "name": "400 Bad Request",
+          "code": 400,
+          "status": "Bad Request",
+          "body": "{ \"error\": \"Invalid ID format\" }"
+        }
+      ]
+    },
+
+    {
+      "name": "Add book",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Learning Spring Boot\",\n  \"author\": \"Nguyen Van A\",\n  \"year\": 2025,\n  \"available\": true\n}"
+        },
+        "url": {
+          "raw": "/books",
+          "path": ["books"]
+        }
+      },
+      "response": [
+        {
+          "name": "201 Created",
+          "code": 201,
+          "status": "Created",
+          "header": [
+            {
+              "key": "Location",
+              "value": "/books/101"
+            }
+          ],
+          "body": "{\n  \"id\": 101,\n  \"title\": \"Learning Spring Boot\",\n  \"author\": \"Nguyen Van A\",\n  \"year\": 2025,\n  \"available\": true\n}"
+        },
+        {
+          "name": "400 Bad Request",
+          "code": 400,
+          "status": "Bad Request",
+          "body": "{ \"error\": \"Missing required fields\" }"
+        },
+        {
+          "name": "409 Conflict",
+          "code": 409,
+          "status": "Conflict",
+          "body": "{ \"error\": \"Book already exists\" }"
+        }
+      ]
+    },
+
+    {
+      "name": "Update book (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Java Advanced\",\n  \"author\": \"Nguyen Van A\",\n  \"year\": 2025,\n  \"available\": false\n}"
+        },
+        "url": {
+          "raw": "/books/2",
+          "path": ["books", "2"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "code": 200,
+          "status": "OK",
+          "body": "{\n  \"id\": 2,\n  \"title\": \"Java Advanced\",\n  \"author\": \"Nguyen Van A\",\n  \"year\": 2025,\n  \"available\": false\n}"
+        },
+        {
+          "name": "404 Not Found",
+          "code": 404,
+          "status": "Not Found",
+          "body": "{ \"error\": \"Book not found\" }"
+        },
+        {
+          "name": "400 Bad Request",
+          "code": 400,
+          "status": "Bad Request",
+          "body": "{ \"error\": \"Invalid update data\" }"
+        }
+      ]
+    },
+
+    {
+      "name": "Delete book",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "/books/3",
+          "path": ["books", "3"]
+        }
+      },
+      "response": [
+        {
+          "name": "204 No Content",
+          "code": 204,
+          "status": "No Content",
+          "body": ""
+        },
+        {
+          "name": "404 Not Found",
+          "code": 404,
+          "status": "Not Found",
+          "body": "{ \"error\": \"Book not found\" }"
+        },
+        {
+          "name": "500 Internal Server Error",
+          "code": 500,
+          "status": "Internal Server Error",
+          "body": "{ \"error\": \"Error while deleting book\" }"
+        }
+      ]
+    },
+
+    {
+      "name": "Search by author",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "/books?author=NguyenVanA",
+          "path": ["books"],
+          "query": [
+            {
+              "key": "author",
+              "value": "NguyenVanA"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK (found)",
+          "code": 200,
+          "status": "OK",
+          "body": "[\n  {\n    \"id\": 1,\n    \"title\": \"Java Core\",\n    \"author\": \"Nguyen Van A\",\n    \"year\": 2023,\n    \"available\": true\n  }\n]"
+        },
+        {
+          "name": "200 OK (empty)",
+          "code": 200,
+          "status": "OK",
+          "body": "[]"
+        },
+        {
+          "name": "400 Bad Request",
+          "code": 400,
+          "status": "Bad Request",
+          "body": "{ \"error\": \"Invalid query parameter\" }"
+        },
+        {
+          "name": "500 Internal Server Error",
+          "code": 500,
+          "status": "Internal Server Error",
+          "body": "{ \"error\": \"Search failed\" }"
+        }
+      ]
+    }
+  ]
+}
